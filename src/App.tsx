@@ -21,14 +21,25 @@ const AureaShell: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#121212] text-[#F5F2EB]">
+    <div className="min-h-screen flex flex-col bg-[#121212] text-[#F5F2EB]">
       <OperationalHeader />
-      <main>
+      <main className="flex-1">
         {activeView === 'waiter' && <WaiterTabletView />}
         {activeView === 'kitchen' && <KitchenKdsView />}
         {activeView === 'cashier' && <CashierView />}
         {activeView === 'owner' && <OwnerDashboardView />}
       </main>
+      <footer className="w-full border-t border-white/10 bg-[#121212] text-center text-xs text-white/60 py-[10px] px-0">
+        Desenvolvido por:{' '}
+        <a
+          href="https://intelligence-ia.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-mono text-white/80 underline-offset-4 transition hover:text-[#C59B27] hover:underline"
+        >
+          © 2026 intelligencIA. Todos os direitos reservados.
+        </a>
+      </footer>
       <ThermalPrintModal />
     </div>
   );
